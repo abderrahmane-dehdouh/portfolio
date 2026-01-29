@@ -1,0 +1,124 @@
+.services {
+    background: var(--bg-primary);
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.service-item:hover {
+    transform: translateX(10px);
+    border-color: var(--accent-primary);
+    background: linear-gradient(90deg, var(--bg-glass) 0%, rgba(99, 102, 241, 0.05) 100%);
+}
+
+.service-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-primary);
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.service-item:hover .service-icon-wrapper {
+    background: var(--accent-gradient);
+    color: white;
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.service-content {
+    flex-grow: 1;
+}
+
+.service-title {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.service-item:hover .service-title {
+    color: var(--accent-secondary);
+}
+
+.service-description {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.service-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--bg-tertiary);
+    font-family: var(--font-mono);
+    transition: all 0.3s ease;
+    text-shadow: -1px -1px 0 var(--border-color), 1px 1px 0 var(--border-color);
+}
+
+.service-item:hover .service-number {
+    color: rgba(255, 255, 255, 0.05);
+    transform: scale(1.2);
+    text-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .service-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .service-icon-wrapper {
+        width: 50px;
+        height: 50px;
+    }
+
+    .service-title {
+        font-size: 1.25rem;
+    }
+
+    .service-action {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .service-number {
+        font-size: 2rem;
+    }
+}

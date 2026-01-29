@@ -1,0 +1,227 @@
+.skills {
+    position: relative;
+    overflow: hidden;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.skill-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.skill-card.animate-skill {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.skill-icon {
+    font-size: 1.5rem;
+}
+
+.skill-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--accent-primary);
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.skill-tag:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.skill-emoji {
+    font-size: 1.1rem;
+}
+
+.skill-name {
+    line-height: 1;
+}
+
+/* Orbit Animation */
+.tech-orbit-container {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4rem;
+    perspective: 1000px;
+}
+
+.orbit-center {
+    width: 100px;
+    height: 100px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-shadow: 0 0 50px var(--accent-glow);
+    z-index: 10;
+    position: relative;
+}
+
+.orbit-ring {
+    position: absolute;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    animation: rotate 20s linear infinite;
+}
+
+.ring-1 {
+    width: 250px;
+    height: 250px;
+    animation-duration: 20s;
+}
+
+.ring-2 {
+    width: 450px;
+    height: 450px;
+    animation-duration: 30s;
+    animation-direction: reverse;
+}
+
+.orbit-item {
+    position: absolute;
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    color: var(--text-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform-style: preserve-3d;
+}
+
+/* Positioning items on rings */
+.ring-1 .item-1 {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-1 .item-2 {
+    bottom: 20%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-1 .item-3 {
+    bottom: 20%;
+    right: 10%;
+    transform: translate(50%, -50%);
+}
+
+.ring-2 .item-4 {
+    top: 15%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-2 .item-5 {
+    top: 15%;
+    right: 15%;
+    transform: translate(50%, -50%);
+}
+
+.ring-2 .item-6 {
+    bottom: 15%;
+    left: 15%;
+    transform: translate(-50%, 50%);
+}
+
+.ring-2 .item-7 {
+    bottom: 15%;
+    right: 15%;
+    transform: translate(50%, 50%);
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Keep text upright while rotating */
+.orbit-item {
+    animation: counter-rotate 20s linear infinite;
+}
+
+.ring-2 .orbit-item {
+    animation: counter-rotate-reverse 30s linear infinite;
+}
+
+@keyframes counter-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes counter-rotate-reverse {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-orbit-container {
+        transform: scale(0.55);
+        height: 300px;
+        margin-top: 2rem;
+    }
+}
